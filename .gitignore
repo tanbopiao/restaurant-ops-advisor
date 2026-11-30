@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 本地配置与凭证（不得入库）
+config.json
+.env
+*.local
+
+# 演示产物（可由 run_demo.py 重新生成）
+demo_output/
+
+# 编辑器 / 系统
+.DS_Store
+.idea/
+.vscode/
+
+# 带模型叙述的演示快照（本地留证，不入仓）
+demo_output_llm/

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>餐饮经营参谋系统 · 演示样机</title>
+<style>
+  :root { --bg:#0b1020; --panel:#131a2e; --line:#24304d; --text:#e2e8f0; --muted:#94a3b8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:1080px; margin:0 auto; padding:28px 20px 60px; }
+  .banner { background:linear-gradient(90deg,#7c2d12,#b45309); color:#fff; padding:10px 16px; border-radius:10px; font-weight:600; }
+  header h1 { font-size:24px; margin:18px 0 6px; }
+  .meta { color:var(--muted); font-size:13px; line-height:1.7; }
+  .stats { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin:20px 0; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .stat .n { font-size:22px; font-weight:700; }
+  .stat .l { color:var(--muted); font-size:12px; margin-top:4px; }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .card-head { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .card-head h3 { margin:0; font-size:16px; }
+  .tag { background:var(--line); border-radius:6px; padding:2px 8px; font-size:12px; }
+  pre { background:#0d1424; border:1px solid var(--line); border-radius:10px; padding:12px; font-size:12px; overflow:auto; color:#cbd5e1; }
+  table.alerts { width:100%; border-collapse:collapse; margin:8px 0; font-size:13px; }
+  table.alerts th,table.alerts td { border-bottom:1px solid var(--line); padding:8px; text-align:left; }
+  ul.warn { margin:8px 0 0; color:#fbbf24; font-size:12px; }
+  footer { margin-top:30px; color:var(--muted); font-size:12px; line-height:1.8; }
+  @media (max-width:820px) { .grid{grid-template-columns:1fr;} .stats{grid-template-columns:repeat(2,1fr);} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner">⚠ 合成演示数据（SYNTHETIC）— 仅用于样机演示，不用于真实经营决策</div>
+  <header>
+    <h1>餐饮经营参谋系统 · 演示样机</h1>
+    <div class="meta">
+      门店：DEMO-STORE ｜ 数据性质：合成 ｜ 模型叙述：未接入模型（规则结论独立完整）
+    </div>
+  </header>
+  <section class="stats">
+    <div class="stat"><div class="n">8</div><div class="l">模块总数</div></div>
+    <div class="stat"><div class="n">4</div><div class="l">已跑通</div></div>
+    <div class="stat"><div class="n">4</div><div class="l">占位待后续</div></div>
+    <div class="stat"><div class="n">0</div><div class="l">守卫命中</div></div>
+    <div class="stat"><div class="n">0</div><div class="l">适配错误</div></div>
+  </section>
+  <section class="grid">
+    
+    <div class="card">
+      <div class="card-head">
+        <h3>菜单工程</h3>
+        <span class="status" style="color:#34d399">ok</span>
+        <span class="grade" style="color:#fbbf24">证据 C</span>
+      </div>
+      
+      <pre>{
+  &quot;dish_count&quot;: 6,
+  &quot;dishes&quot;: [
+    {
+      &quot;dish_id&quot;: &quot;D-1&quot;,
+      &quot;name&quot;: &quot;宫保鸡丁&quot;,
+      &quot;price&quot;: 38.0,
+      &quot;spice_level&quot;: &quot;medium&quot;,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;ordered_qty&quot;: 3
+    },
+    {
+      &quot;dish_id&quot;: &quot;D-2&quot;,
+      &quot;name&quot;: &quot;清汤牛肉面&quot;,
+      &quot;price&quot;: 26.0,
+      &quot;spice_level&quot;: &quot;mild&quot;,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;ordered_qty&quot;: 3
+    },
+    {
+      &quot;dish_id&quot;: &quot;D-3&quot;,
+      &quot;name&quot;: &quot;凉拌黄瓜&quot;,
+      &quot;price&quot;: 18.0,
+      &quot;spice_level&quot;: &quot;none&quot;,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;ordered_qty&quot;: 2
+    },
+    {
+      &quot;dish_id&quot;: &quot;D-4&quot;,
+      &quot;name&quot;: &quot;麻辣香锅&quot;,
+      &quot;price&quot;: 52.0,
+      &quot;spice_level&quot;: &quot;hot&quot;,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;ordered_qty&quot;: 1
+    },
+    {
+      &quot;dish_id&quot;: &quot;D-5&quot;,
+      &quot;name&quot;: &quot;例汤&quot;,
+      &quot;price&quot;: 12.0,
+      &quot;spice_level&quot;: &quot;none&quot;,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;ordered_qty&quot;: 2
+    },
+    {
+      &quot;dish_id&quot;: &quot;D-6&quot;,
+      &quot;name&quot;: &quot;招牌奶茶&quot;,
+      &quot;price&quot;: 22.0,
+      &quot;spice_level&quot;: &quot;none&quot;,
+      &quot;status&quot;: &quot;seasonal&quot;,
+      &quot;ordered_qty&quot;: 2
+    }
+  ],
+  &quot;warnings&quot;: []
+}</pre>
+      
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>点餐话术</h3>
+        <span class="status" style="color:#34d399">ok</span>
+        <span class="grade" style="color:#fbbf24">证据 C</span>
+      </div>
+      
+      <pre>{
+  &quot;order_count&quot;: 8,
+  &quot;dietary_tags&quot;: {
+    &quot;spicy&quot;: 2,
+    &quot;nut_free&quot;: 2,
+    &quot;vegetarian&quot;: 2,
+    &quot;dairy_free&quot;: 1
+  },
+  &quot;note_count&quot;: 3,
+  &quot;notes_sample&quot;: [
+    &quot;少辣&quot;,
+    &quot;不要葱&quot;,
+    &quot;多辣&quot;
+  ]
+}</pre>
+      
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>经营日报</h3>
+        <span class="status" style="color:#34d399">ok</span>
+        <span class="grade" style="color:#fbbf24">证据 C</span>
+      </div>
+      
+      <pre>{
+  &quot;orders&quot;: 8,
+  &quot;members&quot;: 5,
+  &quot;negative_reviews&quot;: 2,
+  &quot;member_segments&quot;: {
+    &quot;高价值&quot;: 1,
+    &quot;常客&quot;: 2,
+    &quot;普通&quot;: 1,
+    &quot;新客&quot;: 1
+  }
+}</pre>
+      
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>差评预警</h3>
+        <span class="status" style="color:#34d399">ok</span>
+        <span class="grade" style="color:#fbbf24">证据 C</span>
+      </div>
+      <table class='alerts'><thead><tr><th>单号</th><th>门店</th><th>级别</th><th>摘要</th></tr></thead><tbody><tr><td>R-2</td><td>DEMO-STORE</td><td><span class='tag'>critical</span></td><td>等餐太久，上次也反馈过</td></tr></tbody></table>
+      <pre>{
+  &quot;alert_count&quot;: 1,
+  &quot;alerts&quot;: [
+    {
+      &quot;review_id&quot;: &quot;R-2&quot;,
+      &quot;store_id&quot;: &quot;DEMO-STORE&quot;,
+      &quot;level&quot;: &quot;critical&quot;,
+      &quot;repeat_offense&quot;: true,
+      &quot;content&quot;: &quot;等餐太久，上次也反馈过&quot;
+    }
+  ]
+}</pre>
+      
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>复购分层（二期）</h3>
+        <span class="status" style="color:#94a3b8">skipped</span>
+        <span class="grade" style="color:#94a3b8">证据 D</span>
+      </div>
+      
+      <pre>{
+  &quot;phase&quot;: &quot;二期&quot;,
+  &quot;note&quot;: &quot;待后续里程碑实现&quot;
+}</pre>
+      <ul class="warn"><li>retention 属二期范围，M3 仅占位</li></ul>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>毛利看板（二期）</h3>
+        <span class="status" style="color:#94a3b8">skipped</span>
+        <span class="grade" style="color:#94a3b8">证据 D</span>
+      </div>
+      
+      <pre>{
+  &quot;phase&quot;: &quot;二期&quot;,
+  &quot;note&quot;: &quot;待后续里程碑实现&quot;
+}</pre>
+      <ul class="warn"><li>margin_board 属二期范围，M3 仅占位</li></ul>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>营销内容（二期）</h3>
+        <span class="status" style="color:#94a3b8">skipped</span>
+        <span class="grade" style="color:#94a3b8">证据 D</span>
+      </div>
+      
+      <pre>{
+  &quot;phase&quot;: &quot;二期&quot;,
+  &quot;note&quot;: &quot;待后续里程碑实现&quot;
+}</pre>
+      <ul class="warn"><li>marketing_content 属二期范围，M3 仅占位</li></ul>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>选址竞争（三期）</h3>
+        <span class="status" style="color:#94a3b8">skipped</span>
+        <span class="grade" style="color:#94a3b8">证据 D</span>
+      </div>
+      
+      <pre>{
+  &quot;phase&quot;: &quot;三期&quot;,
+  &quot;note&quot;: &quot;待后续里程碑实现&quot;
+}</pre>
+      <ul class="warn"><li>site_competition 属三期范围，M3 仅占位</li></ul>
+    </div>
+  </section>
+  <footer>
+    合成演示数据，禁入生产知识库与真实经营裁决<br>
+    本面板结论由规则内核产出；接入真实经营数据须先取得数据源授权，模型叙述通道按配置可选启用。
+  </footer>
+</div>
+</body>
+</html>

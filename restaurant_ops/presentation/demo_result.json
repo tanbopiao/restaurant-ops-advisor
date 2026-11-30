@@ -1,0 +1,189 @@
+{
+  "summary": {
+    "module_total": 8,
+    "ok": 4,
+    "skipped": 4,
+    "evidence_grades": [
+      "C",
+      "D"
+    ],
+    "guard_hit": 0,
+    "adapter_error": 0
+  },
+  "guard_flags": [],
+  "adapter_errors": [],
+  "modules": [
+    {
+      "module": "menu_diagnostics",
+      "status": "ok",
+      "evidence": "C",
+      "rule_output": {
+        "dish_count": 6,
+        "dishes": [
+          {
+            "dish_id": "D-1",
+            "name": "宫保鸡丁",
+            "price": 38.0,
+            "spice_level": "medium",
+            "status": "active",
+            "ordered_qty": 3
+          },
+          {
+            "dish_id": "D-2",
+            "name": "清汤牛肉面",
+            "price": 26.0,
+            "spice_level": "mild",
+            "status": "active",
+            "ordered_qty": 3
+          },
+          {
+            "dish_id": "D-3",
+            "name": "凉拌黄瓜",
+            "price": 18.0,
+            "spice_level": "none",
+            "status": "active",
+            "ordered_qty": 2
+          },
+          {
+            "dish_id": "D-4",
+            "name": "麻辣香锅",
+            "price": 52.0,
+            "spice_level": "hot",
+            "status": "active",
+            "ordered_qty": 1
+          },
+          {
+            "dish_id": "D-5",
+            "name": "例汤",
+            "price": 12.0,
+            "spice_level": "none",
+            "status": "active",
+            "ordered_qty": 2
+          },
+          {
+            "dish_id": "D-6",
+            "name": "招牌奶茶",
+            "price": 22.0,
+            "spice_level": "none",
+            "status": "seasonal",
+            "ordered_qty": 2
+          }
+        ],
+        "warnings": []
+      },
+      "narration": "",
+      "warnings": []
+    },
+    {
+      "module": "order_advice",
+      "status": "ok",
+      "evidence": "C",
+      "rule_output": {
+        "order_count": 8,
+        "dietary_tags": {
+          "spicy": 2,
+          "nut_free": 2,
+          "vegetarian": 2,
+          "dairy_free": 1
+        },
+        "note_count": 3,
+        "notes_sample": [
+          "少辣",
+          "不要葱",
+          "多辣"
+        ]
+      },
+      "narration": "",
+      "warnings": []
+    },
+    {
+      "module": "daily_report",
+      "status": "ok",
+      "evidence": "C",
+      "rule_output": {
+        "orders": 8,
+        "members": 5,
+        "negative_reviews": 2,
+        "member_segments": {
+          "高价值": 1,
+          "常客": 2,
+          "普通": 1,
+          "新客": 1
+        }
+      },
+      "narration": "",
+      "warnings": []
+    },
+    {
+      "module": "review_alert",
+      "status": "ok",
+      "evidence": "C",
+      "rule_output": {
+        "alert_count": 1,
+        "alerts": [
+          {
+            "review_id": "R-2",
+            "store_id": "DEMO-STORE",
+            "level": "critical",
+            "repeat_offense": true,
+            "content": "等餐太久，上次也反馈过"
+          }
+        ]
+      },
+      "narration": "",
+      "warnings": []
+    },
+    {
+      "module": "retention",
+      "status": "skipped",
+      "evidence": "D",
+      "rule_output": {
+        "phase": "二期",
+        "note": "待后续里程碑实现"
+      },
+      "narration": "",
+      "warnings": [
+        "retention 属二期范围，M3 仅占位"
+      ]
+    },
+    {
+      "module": "margin_board",
+      "status": "skipped",
+      "evidence": "D",
+      "rule_output": {
+        "phase": "二期",
+        "note": "待后续里程碑实现"
+      },
+      "narration": "",
+      "warnings": [
+        "margin_board 属二期范围，M3 仅占位"
+      ]
+    },
+    {
+      "module": "marketing_content",
+      "status": "skipped",
+      "evidence": "D",
+      "rule_output": {
+        "phase": "二期",
+        "note": "待后续里程碑实现"
+      },
+      "narration": "",
+      "warnings": [
+        "marketing_content 属二期范围，M3 仅占位"
+      ]
+    },
+    {
+      "module": "site_competition",
+      "status": "skipped",
+      "evidence": "D",
+      "rule_output": {
+        "phase": "三期",
+        "note": "待后续里程碑实现"
+      },
+      "narration": "",
+      "warnings": [
+        "site_competition 属三期范围，M3 仅占位"
+      ]
+    }
+  ]
+}
