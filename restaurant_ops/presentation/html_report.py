@@ -69,7 +69,7 @@ def render_html(result: PipelineResult, meta: dict) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>餐饮经营参谋系统 · 演示样机</title>
+<title>餐谋 · 餐饮经营诊断 Agent</title>
 <style>
   :root {{ --bg:#0b1020; --panel:#131a2e; --line:#24304d; --text:#e2e8f0; --muted:#94a3b8; }}
   * {{ box-sizing:border-box; }}
@@ -99,7 +99,7 @@ def render_html(result: PipelineResult, meta: dict) -> str:
 <div class="wrap">
   <div class="banner">⚠ 合成演示数据（SYNTHETIC）— 仅用于样机演示，不用于真实经营决策</div>
   <header>
-    <h1>餐饮经营参谋系统 · 演示样机</h1>
+    <h1>餐谋 · 餐饮经营诊断 Agent</h1>
     <div class="meta">
       门店：{_esc(meta.get('store_id','DEMO-STORE'))} ｜ 数据性质：{_esc('合成' if meta.get('synthetic') else '未知')} ｜ 模型叙述：{_esc(narr_status)}
     </div>
