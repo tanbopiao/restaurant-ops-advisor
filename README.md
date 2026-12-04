@@ -82,3 +82,7 @@ restaurant-ops-advisor/
 ## 许可证
 
 MIT，详见 [LICENSE](LICENSE)。
+
+## Skill 封装
+
+仓库根目录带 `SKILL.md`（Agent Skills 格式）：name/description 前言＋用法与输出说明，可直接挂入支持技能的智能体。
