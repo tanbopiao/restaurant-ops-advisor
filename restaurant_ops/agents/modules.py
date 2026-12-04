@@ -1,4 +1,4 @@
-"""业务模块编排 —— 一期四模块可跑，其余模块占位待二/三期。
+"""业务模块编排 —— 一期四模块与二期四模块均可跑（共 8 模块）。
 
 每个模块：规则层出结构化结论与证据等级 → 叙述层（可关闭）只补文字，不回写规则分。
 """
@@ -9,7 +9,7 @@ import copy
 from dataclasses import dataclass, field
 
 from ..domain.models import Dish, MemberRecord, Order, ReviewRecord
-from ..rules import evidence, retention, review
+from ..rules import evidence, marketing, profit, retention, review, site
 from .narrator import Narrator, NullNarrator
 from .result import ModuleResult
 
@@ -20,6 +20,7 @@ class Context:
     orders: list[Order] = field(default_factory=list)
     members: list[MemberRecord] = field(default_factory=list)
     reviews: list[ReviewRecord] = field(default_factory=list)
+    site_facts: dict | None = None
 
 
 def _evidence(sample_size: int, coverage: float, synthetic: bool = False) -> evidence.EvidenceVerdict:
@@ -139,33 +140,134 @@ def run_review_alert(ctx: Context, narrator: Narrator) -> ModuleResult:
     )
 
 
-# ---- 二/三期占位模块 ----
-
-
-def _placeholder(module: str, phase: str) -> ModuleResult:
-    return ModuleResult(
-        module=module,
-        status="skipped",
-        rule_output={"phase": phase, "note": "待后续里程碑实现"},
-        evidence="D",
-        warnings=[f"{module} 属{phase}范围，M3 仅占位"],
-    )
+# ---- 二期模块 ----
 
 
 def run_retention(ctx: Context, narrator: Narrator) -> ModuleResult:
-    return _placeholder("retention", "二期")
+    """M5 复购分层：全会员分层统计 + 逐人流失风险评级。"""
+    segments: dict[str, int] = {}
+    risks: dict[str, int] = {"低": 0, "中": 0, "高": 0}
+    watchlist: list[dict] = []
+    for m in ctx.members:
+        seg = retention.segment_member(m.visit_count, m.avg_order_value).segment
+        segments[seg] = segments.get(seg, 0) + 1
+        level = retention.churn_risk(m.days_since_last, m.visit_count)
+        risks[level] = risks.get(level, 0) + 1
+        if level in ("中", "高"):
+            watchlist.append({
+                "member_id": m.member_id, "segment": seg,
+                "churn_risk": level, "days_since_last": m.days_since_last,
+            })
+    rule_output = {
+        "member_count": len(ctx.members),
+        "member_segments": segments,
+        "churn_risk_counts": risks,
+        "watchlist": watchlist,
+    }
+    verdict = _evidence(len(ctx.members), 0.8)
+    status = "ok" if ctx.members else "skipped"
+    return ModuleResult(
+        module="retention",
+        status=status,
+        rule_output=rule_output,
+        evidence=verdict.grade,
+        narration=_speak(narrator, "retention", rule_output) if status == "ok" else "",
+    )
 
 
 def run_margin_board(ctx: Context, narrator: Narrator) -> ModuleResult:
-    return _placeholder("margin_board", "二期")
+    """M6 毛利看板：有成本数据的菜品按毛利率排序；全无成本则跳过。"""
+    warnings: list[str] = []
+    rows: list[dict] = []
+    for d in ctx.menu:
+        if d.cost > 0:
+            ratio = profit.gross_margin_ratio(d.price, d.cost)
+            rows.append({
+                "dish_id": d.dish_id, "name": d.name,
+                "price": d.price, "cost": d.cost,
+                "gross_margin_ratio": ratio,
+            })
+    rows.sort(key=lambda r: r["gross_margin_ratio"], reverse=True)
+    if not rows:
+        warnings.append("无成本数据，毛利看板未执行")
+    rule_output = {
+        "dish_count_with_cost": len(rows),
+        "dishes_missing_cost": len(ctx.menu) - len(rows),
+        "margin_ranking": rows,
+        "warnings": warnings,
+    }
+    verdict = _evidence(len(rows), 0.8)
+    status = "ok" if rows else "skipped"
+    return ModuleResult(
+        module="margin_board",
+        status=status,
+        rule_output=rule_output,
+        evidence=verdict.grade,
+        narration=_speak(narrator, "margin_board", rule_output) if status == "ok" else "",
+        warnings=warnings,
+    )
 
 
 def run_marketing(ctx: Context, narrator: Narrator) -> ModuleResult:
-    return _placeholder("marketing_content", "二期")
+    """M7 营销内容：按客群分层/低频菜品/忌口标签产出活动要件（不生成对外承诺）。"""
+    freq: dict[str, int] = {}
+    for o in ctx.orders:
+        for it in o.items:
+            freq[it.name] = freq.get(it.name, 0) + it.quantity
+    dietary: dict[str, int] = {}
+    for d in ctx.menu:
+        for tag in d.dietary_tags:
+            dietary[tag] = dietary.get(tag, 0) + 1
+    segments: dict[str, int] = {}
+    for m in ctx.members:
+        seg = retention.segment_member(m.visit_count, m.avg_order_value).segment
+        segments[seg] = segments.get(seg, 0) + 1
+    briefs = marketing.campaign_briefs(
+        segments, marketing.low_freq_dishes(freq), dietary)
+    rule_output = {
+        "brief_count": len(briefs),
+        "briefs": [b.__dict__ for b in briefs],
+    }
+    verdict = _evidence(max(len(ctx.orders), len(ctx.members), 1), 0.8)
+    status = "ok" if briefs else "skipped"
+    return ModuleResult(
+        module="marketing_content",
+        status=status,
+        rule_output=rule_output,
+        evidence=verdict.grade,
+        narration=_speak(narrator, "marketing_content", rule_output) if status == "ok" else "",
+    )
 
 
 def run_site_competition(ctx: Context, narrator: Narrator) -> ModuleResult:
-    return _placeholder("site_competition", "三期")
+    """M8 选址竞争：人流/竞争密度/租金三因子评分；无数据跳过。"""
+    warnings: list[str] = []
+    if not ctx.site_facts:
+        warnings.append("无选址事实数据，选址竞争未执行")
+        rule_output = {"note": "缺少 site_facts（人流/竞品数/租金比）"}
+        verdict = _evidence(0, 0.0)
+        return ModuleResult(
+            module="site_competition",
+            status="skipped",
+            rule_output=rule_output,
+            evidence=verdict.grade,
+            narration="",
+            warnings=warnings,
+        )
+    v = site.site_score(
+        foot_traffic=int(ctx.site_facts["foot_traffic"]),
+        competitor_count=int(ctx.site_facts["competitor_count"]),
+        rent_ratio=float(ctx.site_facts["rent_ratio"]),
+    )
+    rule_output = {"level": v.level, "score": v.score, "basis": v.basis}
+    verdict = _evidence(1, 1.0)
+    return ModuleResult(
+        module="site_competition",
+        status="ok",
+        rule_output=rule_output,
+        evidence=verdict.grade,
+        narration=_speak(narrator, "site_competition", rule_output),
+    )
 
 
 MODULES = [

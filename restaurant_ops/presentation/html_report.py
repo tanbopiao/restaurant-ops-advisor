@@ -13,10 +13,10 @@ MODULE_LABEL = {
     "order_advice": "点餐话术",
     "daily_report": "经营日报",
     "review_alert": "差评预警",
-    "retention": "复购分层（二期）",
-    "margin_board": "毛利看板（二期）",
-    "marketing_content": "营销内容（二期）",
-    "site_competition": "选址竞争（三期）",
+    "retention": "复购分层",
+    "margin_board": "毛利看板",
+    "marketing_content": "营销内容",
+    "site_competition": "选址竞争",
 }
 
 GRADE_COLOR = {"A": "#34d399", "B": "#60a5fa", "C": "#fbbf24", "D": "#94a3b8"}

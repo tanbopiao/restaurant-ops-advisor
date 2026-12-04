@@ -13,16 +13,16 @@ DEMO_META = {
 }
 
 MENU_ROWS = [
-    {"dish_id": "D-1", "name": "宫保鸡丁", "price": "38", "spice_level": "medium",
+    {"dish_id": "D-1", "name": "宫保鸡丁", "price": "38", "cost": "14", "spice_level": "medium",
      "dietary_tags": "spicy;nut_free", "status": "active"},
-    {"dish_id": "D-2", "name": "清汤牛肉面", "price": "26", "spice_level": "mild", "status": "active"},
-    {"dish_id": "D-3", "name": "凉拌黄瓜", "price": "18", "spice_level": "none",
+    {"dish_id": "D-2", "name": "清汤牛肉面", "price": "26", "cost": "11", "spice_level": "mild", "status": "active"},
+    {"dish_id": "D-3", "name": "凉拌黄瓜", "price": "18", "cost": "5", "spice_level": "none",
      "dietary_tags": "vegetarian;nut_free", "status": "active"},
-    {"dish_id": "D-4", "name": "麻辣香锅", "price": "52", "spice_level": "hot",
+    {"dish_id": "D-4", "name": "麻辣香锅", "price": "52", "cost": "23", "spice_level": "hot",
      "dietary_tags": "spicy", "status": "active"},
-    {"dish_id": "D-5", "name": "例汤", "price": "12", "spice_level": "none",
+    {"dish_id": "D-5", "name": "例汤", "price": "12", "cost": "3", "spice_level": "none",
      "dietary_tags": "vegetarian", "status": "active"},
-    {"dish_id": "D-6", "name": "招牌奶茶", "price": "22", "spice_level": "none",
+    {"dish_id": "D-6", "name": "招牌奶茶", "price": "22", "cost": "6", "spice_level": "none",
      "dietary_tags": "dairy_free", "status": "seasonal"},
 ]
 
@@ -56,6 +56,12 @@ MEMBER_ROWS = [
     {"member_id": "M-4", "visit_count": "0", "avg_order_value": "0", "days_since_last": "90"},
     {"member_id": "M-5", "visit_count": "6", "avg_order_value": "95", "days_since_last": "6"},
 ]
+
+SITE_FACTS = {
+    "foot_traffic": 350,
+    "competitor_count": 3,
+    "rent_ratio": 0.18,
+}
 
 REVIEW_ROWS = [
     {"review_id": "R-1", "store_id": "DEMO-STORE", "sentiment": "positive", "content": "口味不错，出餐稳定"},

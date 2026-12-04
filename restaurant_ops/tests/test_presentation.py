@@ -15,7 +15,7 @@ class TestDemoPipeline(unittest.TestCase):
         by = {m.module: m for m in self.result.modules}
         for name in ("menu_diagnostics", "order_advice", "daily_report", "review_alert"):
             self.assertEqual(by[name].status, "ok", name)
-        self.assertEqual(by["site_competition"].status, "skipped")
+        self.assertEqual(by["site_competition"].status, "ok")
 
     def test_review_alert_flags_critical(self):
         by = {m.module: m for m in self.result.modules}

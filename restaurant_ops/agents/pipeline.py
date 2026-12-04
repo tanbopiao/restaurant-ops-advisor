@@ -32,11 +32,13 @@ class RestaurantOpsPipeline:
         review_adapter: ReviewAdapter | None = None,
         narrator: Narrator | None = None,
         guard: InputGuard | None = None,
+        site_facts: dict | None = None,
     ):
         self.menu_adapter = menu_adapter
         self.order_adapter = order_adapter
         self.member_adapter = member_adapter
         self.review_adapter = review_adapter
+        self.site_facts = site_facts
         self.narrator: Narrator = narrator or NullNarrator()
         self.guard = guard or InputGuard()
 
@@ -71,7 +73,7 @@ class RestaurantOpsPipeline:
             if not g.allowed:
                 guard_flags.append({"ref": o.order_id, "field": "order_note", "flags": g.flags})
 
-        ctx = Context(menu=menu, orders=orders, members=members, reviews=reviews)
+        ctx = Context(menu=menu, orders=orders, members=members, reviews=reviews, site_facts=self.site_facts)
         results = [module(ctx, self.narrator) for module in MODULES]
 
         summary = {

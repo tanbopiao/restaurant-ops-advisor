@@ -13,4 +13,5 @@ def build_demo_pipeline(narrator=None) -> RestaurantOpsPipeline:
     members = csv_adapters.CsvMemberAdapter(demo_data.MEMBER_ROWS)
     reviews = csv_adapters.CsvReviewAdapter(demo_data.REVIEW_ROWS)
     # 默认 NullNarrator：规则链路完整，不依赖任何模型输出；可传入叙述层适配器
-    return RestaurantOpsPipeline(menu, orders, members, reviews, narrator=narrator)
+    return RestaurantOpsPipeline(menu, orders, members, reviews, narrator=narrator,
+                                 site_facts=demo_data.SITE_FACTS)

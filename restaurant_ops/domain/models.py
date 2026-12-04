@@ -33,12 +33,14 @@ class Dish:
     portion: str = ""
     image_ref: str = ""
     status: str = "active"
+    cost: float = 0.0
     extra_note: str = ""
 
     def __post_init__(self) -> None:
         validate_nonempty_str(self.dish_id, "dish_id")
         validate_nonempty_str(self.name, "name", max_len=200)
         validate_nonneg_decimal(self.price, "price")
+        validate_nonneg_decimal(self.cost, "cost")
         validate_enum(self.spice_level, E.SPICE_LEVELS, "spice_level")
         validate_enum(self.status, E.DISH_STATUS, "status")
         validate_tags(self.dietary_tags, E.DIETARY_TAGS, "dietary_tags")

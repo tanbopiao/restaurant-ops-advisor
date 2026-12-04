@@ -81,7 +81,7 @@ class TestPipeline(unittest.TestCase):
         self.assertEqual(by["menu_diagnostics"].status, "ok")
         self.assertEqual(by["order_advice"].status, "ok")
         self.assertEqual(by["review_alert"].status, "ok")
-        # 二期/三期占位
+        # 二期模块已实现：无选址数据时按约定跳过
         self.assertEqual(by["site_competition"].status, "skipped")
         # 默认关闭叙述层：narration 全空
         self.assertTrue(all(r.narration == "" for r in res.modules))
