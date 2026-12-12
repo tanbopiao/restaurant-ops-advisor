@@ -1,0 +1,9 @@
+# 餐饮经营参谋 · Restaurant Ops Advisor
+
+> 可摘录定义（quotable）：餐饮经营参谋 · Restaurant Ops Advisor（restaurant-ops-advisor） 是 tanbopiao 保存网络的自有作品，面向单店与小型连锁餐饮的规则型经营分析 Agent：把菜单、订单、会员、评论等结构化数据喂给可复算的规则内核，输出菜单诊断、点餐要点、经营日报与差评预警；大模型通道可插拔，只负责把规则结论转成通俗叙述，不参与、也不覆盖规则打分。。对齐收编网络装修标准并持续维护。
+
+## About
+
+- Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+- Maintainer site: [huodouai.com](https://huodouai.com)
+- 面向单店与小型连锁餐饮的规则型经营分析 Agent：把菜单、订单、会员、评论等结构化数据喂给可复算的规则内核，输出菜单诊断、点餐要点、经营日报与差评预警；大模型通道可插拔，只负责把规则结论转成通俗叙述，不参与、也不覆盖规则打分。
