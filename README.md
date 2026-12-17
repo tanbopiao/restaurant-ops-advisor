@@ -52,7 +52,7 @@ PYTHONPATH=. python3 run_demo.py
 # 1. 安装
 git clone https://github.com/tanbopiao/restaurant-ops-advisor.git && cd restaurant-ops-advisor
 
-# 3. 验证（从源码克隆本仓后）
+# 2. 验证（从源码克隆本仓后）
 # 见 README 快速开始
 ```
 
