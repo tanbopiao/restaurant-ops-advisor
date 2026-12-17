@@ -43,6 +43,20 @@ PYTHONPATH=. python3 run_demo.py
 #    demo_output/demo_result.json  —— 结构化规则结果快照
 ```
 
+
+## Agent 一键接入
+
+给智能体/Agent 用的最短路径：
+
+```bash
+# 1. 安装
+git clone https://github.com/tanbopiao/restaurant-ops-advisor.git && cd restaurant-ops-advisor
+
+# 3. 验证（从源码克隆本仓后）
+# 见 README 快速开始
+```
+
+完整自装手册（环境确认 → 安装 → 接入方式 → 验证 → 常见问题）见 **[docs/agent-setup.md](docs/agent-setup.md)**；何时用哪个组件见根目录 `SKILL.md`。
 ## 可选：接入大模型做通俗叙述
 
 默认关闭模型通道。需要演示对话式叙述时，可接入任意 **OpenAI 兼容**的免费模型端点（如讯飞星火 `spark-x2.5-1.7b`）：
